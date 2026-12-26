@@ -1,3 +1,15 @@
+---
+name: app-hardening
+description: >-
+  Make an existing application measurably more secure, accurate, reliable, robust,
+  and fast using evidence-backed audits, characterization tests, security scans,
+  benchmarks, and independent verification. Use for pre-launch hardening, security
+  and reliability sweeps, or production-readiness audits. Do not use for routine
+  feature work or quick single-line fixes.
+---
+
+# App Hardening
+
 Goal: make the application more secure, accurate, dependable, robust and fast, and PROVE it with evidence (tests, scans, benchmarks). Every change must be measured, reversible, and behavior-preserving unless a fix requires otherwise.
 
 Ground rules (never break these)
