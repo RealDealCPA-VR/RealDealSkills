@@ -4,33 +4,39 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Model Agnostic](https://img.shields.io/badge/models-agnostic-orange)
-![Skills](https://img.shields.io/badge/skills-8_in_production-brightgreen)
+![Skills](https://img.shields.io/badge/skills-16_in_production-brightgreen)
 ![Status](https://img.shields.io/badge/status-battle--tested-success)
 
 Most skill libraries are built to show what's possible. This one is built to ship real work.
 
-Every skill in this repo earned its spot in production by saving hours, catching expensive mistakes, or turning a sloppy multi-turn prompt into a repeatable, verifiable workflow. No toy demos. No vendor lock-in. When a skill stops paying its way, it gets retired.
+Every skill in this repo earned its spot in production by saving hours, catching expensive mistakes, or turning a sloppy multi-turn prompt into a repeatable, verifiable workflow. Every skill lives in its own standard `<skill-name>/SKILL.md` folder — clone once, auto-discover all 16, zero vendor lock-in.
 
 ---
 
-## The Skill Catalog
+## The Skill Catalog (16 Production Skills)
 
-Drop any skill into your agent's skills directory and trigger it naturally in plain English.
-
-### Engineering & Codebase Operations
+### Engineering & Shipping Ops
 
 | Skill | What It Does | Try Saying |
 | :--- | :--- | :--- |
-| [**`technical-debt-payoff`**](./technical-debt-payoff/SKILL.md) | 7-phase technical debt sweep: baseline metrics, debt ledger, reversible batch refactors, regression verification, and fresh-eyes adversarial review. | *"Run a technical debt sweep on `src/billing`."* |
-| [**`project-operating-system`**](./project-operating-system.md) | Multi-session continuity engine. Maintains 7 control files (`HANDOFF`, `Todo`, `ARCHITECTURE`, `DECISIONS`, `REQUIREMENTS`, checklists) and runs `PICKUP → WORK → VERIFY → HANDOFF` automatically so agents stop drifting across sessions. | *"Set up project OS and pick up the next task."* |
-| [**`App Hardening`**](./App%20Hardening) | Evidence-driven hardening across 6 pillars — Security, Correctness, Reliability, Performance, Robustness, and LLM/MCP safety — backed by tests, scans, benchmarks, and independent verification. | *"Harden this app and produce a scorecard."* |
+| [**`project-operating-system`**](./project-operating-system/SKILL.md) | Multi-session continuity engine. Maintains 7 control files (`HANDOFF`, `Todo`, `ARCHITECTURE`, `DECISIONS`, `REQUIREMENTS`, checklists) and runs `PICKUP → WORK → VERIFY → HANDOFF` automatically so agents stop drifting across sessions. | *"Set up project OS and pick up the next task."* |
+| [**`root-cause-debugger`**](./root-cause-debugger/SKILL.md) | Anti-shotgun debugging protocol: minimal reproduction first, competing hypotheses, runtime proof, surgical fix, regression test, and a hard two-strike stop rule. | *"Debug this failing webhook and prove the root cause."* |
+| [**`pr-adversarial-reviewer`**](./pr-adversarial-reviewer/SKILL.md) | Read-only, skeptical PR and diff reviewer targeting silent regressions, edge cases, contract breaks, security boundaries, concurrency bugs, and weakened tests. | *"Run an adversarial review on this branch diff."* |
+| [**`migration-safety-gate`**](./migration-safety-gate/SKILL.md) | Zero-downtime DB migration gate: locking hazard checks, expand-and-contract rollout sequence, chunked idempotent backfills, reconciliation queries, and rollback proof. | *"Audit this Postgres migration for zero-downtime safety."* |
+| [**`app-hardening`**](./app-hardening/SKILL.md) | Evidence-driven hardening across 6 pillars — Security, Correctness, Reliability, Performance, Robustness, and LLM/MCP safety — backed by tests, scans, benchmarks, and independent verification. | *"Harden this app and produce a scorecard."* |
+| [**`release-readiness-gate`**](./release-readiness-gate/SKILL.md) | Pre-deploy go/no-go gate covering commit scope, build/test/security checks, env/secret parity, migration safety, rollback compatibility, and first-15-minute smoke checks. | *"Run a release readiness gate — are we safe to deploy?"* |
+| [**`technical-debt-payoff`**](./technical-debt-payoff/SKILL.md) | 7-phase technical debt sweep: baseline metrics, debt ledger, reversible batch refactors, independent verification, visual checks, and fresh-eyes adversarial review. | *"Run a technical debt sweep on `src/billing`."* |
 
 ### Finance, Accounting & AI Economics
 
 | Skill | What It Does | Try Saying |
 | :--- | :--- | :--- |
-| [**`AI Spend Auditor`**](./Ai%20Spend%20Auditor) | Reconciles what you pay across AI providers against the true underlying compute cost — exposing subsidies, heavy markups, self-host breakevens, and Monday-morning actions. | *"Audit my AI spend and tell me where I'm overpaying."* |
-| [**`QBO Bank Feed Categorizer`**](./QBO-FEED) | Maps a QuickBooks Online "For Review" bank feed against a client's Chart of Accounts into a color-coded Excel workbook with confidence tiers, sign sanity checks, and suggested bank rules. | *"Categorize this QBO bank feed using the attached COA."* |
+| [**`credit-card-qb-batch`**](./credit-card-qb-batch/SKILL.md) | Extracts transactions from messy bank/credit card statement PDFs or CSVs, cleans payees, and proves penny-exact beginning-to-ending balance tie-out before generating a QuickBooks-ready batch. | *"Convert these 3 credit card PDF statements into a reconciled QB batch."* |
+| [**`qbo-feed-categorizer`**](./qbo-feed-categorizer/SKILL.md) | Maps a QuickBooks Online "For Review" bank feed (or reconciled batch) against a client's Chart of Accounts into a color-coded Excel workbook with confidence tiers, sign sanity checks, and bank rules. | *"Categorize this QBO bank feed using the attached COA."* |
+| [**`month-end-close-auditor`**](./month-end-close-auditor/SKILL.md) | Audits Trial Balance, P&L, and Balance Sheet packages for broken tie-outs, stale clearing accounts, negative balances, missing recurring entries, and material variances before financials go out. | *"Audit this month-end close package before I send it to the client."* |
+| [**`owner-financial-brief`**](./owner-financial-brief/SKILL.md) | Turns monthly P&L, Balance Sheet, and Cash Flow exports into a plain-English, 1-page owner memo: profitability, exact profit-to-cash bridge, cash runway, top drivers, and 3 Monday-morning actions. | *"Write a 1-page owner financial brief from these statements."* |
+| [**`saas-spend-auditor`**](./saas-spend-auditor/SKILL.md) | Audits company card/bank feeds and AP vendor detail to expose zombie subscriptions, multi-card duplicates, overlapping tools, stealth price hikes, and annual-billing savings. | *"Audit our last 12 months of card spend and find SaaS waste."* |
+| [**`ai-spend-auditor`**](./ai-spend-auditor/SKILL.md) | Reconciles what you pay across AI providers against true underlying compute cost — exposing subsidies, heavy markups, self-host breakevens, and Monday-morning cost actions. | *"Audit my AI spend and tell me where I'm overpaying."* |
 
 ### Creative, Brand & Media Production
 
@@ -42,15 +48,28 @@ Drop any skill into your agent's skills directory and trigger it naturally in pl
 
 ---
 
+## Composable Pipelines (How They Stack)
+
+These skills aren't isolated tricks — they snap together into full operating loops:
+
+- **Ship Without Regressions:**
+  `project-operating-system` → `root-cause-debugger` → `pr-adversarial-reviewer` → `migration-safety-gate` → `app-hardening` → `release-readiness-gate` → `technical-debt-payoff`
+- **Monthly Bookkeeping → CFO Brief:**
+  `credit-card-qb-batch` → `qbo-feed-categorizer` → `month-end-close-auditor` → `owner-financial-brief` *(+ `saas-spend-auditor` & `ai-spend-auditor` to trim OpEx)*
+- **Brand & Content Engine:**
+  `business-branding` → `pixio-story` / `pixio-song`
+
+---
+
 ## Quick Start (30 Seconds)
 
-Clone the repository into your agent's skills directory (for example, `.agents/skills/` inside a project, or your global skills folder):
+Clone the repo into your agent's skills directory (for example, `.agents/skills/` inside a project, or your global skills folder):
 
 ```bash
 git clone https://github.com/RealDealCPA-VR/RealDealSkills.git <your-skills-dir>/realdeal
 ```
 
-Or grab a single skill folder and drop it into your skills path — every skill is self-contained.
+Or copy any single `<skill-name>/` folder into your skills path — every skill is self-contained.
 
 ### Works Anywhere `SKILL.md` Works
 
@@ -65,7 +84,6 @@ Or grab a single skill folder and drop it into your skills path — every skill 
 
 - **Zero context bloat.** Only each skill's short `name` and `description` sit in context; full playbooks and reference docs load on demand.
 - **Repeatable execution.** Encodes guardrails, checklists, verification gates, and failure-mode fixes so you get senior-level rigor every run — not just when you remember to prompt for it.
-- **Composable.** Stack them together: run `project-operating-system` across sprints, `App Hardening` before launch, and `technical-debt-payoff` between milestones.
 - **Portable & model-agnostic.** Switch models or agent runtimes without rewriting your workflows.
 - **Version controlled.** Diff every refinement in Git and keep what moves the needle.
 
