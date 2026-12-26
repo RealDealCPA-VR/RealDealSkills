@@ -1,6 +1,6 @@
 # End-To-End Example
 
-This walks one full session from first user message through the first delivered asset, so future-Claude has a concrete reference.
+This walks one full session from first user message through the first delivered asset, so the agent has a concrete reference.
 
 ## User's First Message
 
@@ -8,7 +8,7 @@ This walks one full session from first user message through the first delivered 
 
 ## Step 1 — Intake (free-form first message)
 
-Claude responds:
+Agent responds:
 
 > Great — let's start with a quick snapshot before I design anything:
 >
@@ -23,7 +23,7 @@ User answers:
 
 ## Step 2 — Intake (structured questionnaire)
 
-Claude sends a single `AskUserQuestion` call with all four structured questions from `intake.md`.
+The agent sends all four structured questions from `intake.md` in a single structured multiple-choice prompt.
 
 User picks:
 - Vibe: Modern & innovative
@@ -33,7 +33,7 @@ User picks:
 
 ## Step 3 — Echo Back
 
-Claude:
+Agent:
 
 > Here's what I have:
 > - **Business:** Northwind Roastery — small-batch specialty coffee subscription, ships every two weeks
@@ -49,7 +49,7 @@ User confirms.
 
 ## Step 4 — Brand System
 
-Claude loads `brand-system.md` and assembles:
+The agent loads `brand-system.md` and assembles:
 
 **Prompt prefix:**
 ```
@@ -58,11 +58,11 @@ modern, forward-looking, premium, refined, editorial, sophisticated, restrained 
 
 **Human summary** echoed to the user for sign-off.
 
-Claude also asks for the Pixio API key here if not already in context.
+The agent also asks for the Pixio API key here if not already in context.
 
 ## Step 5 — Logo Generation
 
-Claude loads `guides/logo.md`. Combination logo → 3 lockup variants.
+The agent loads `guides/logo.md`. Combination logo → 3 lockup variants.
 
 Three prompts (one per variant), each prepending the brand system prefix:
 
@@ -73,11 +73,11 @@ Three prompts (one per variant), each prepending the brand system prefix:
 
 **Variant C:** appends `Distinctive, unexpected, signature element.`
 
-Claude invokes `pixio-skill` three times (sequential, default account is concurrency=1), streaming each result as it lands.
+The agent invokes `pixio-skill` three times (sequential, default account is concurrency=1), streaming each result as it lands.
 
 ## Step 6 — Present And Iterate
 
-Claude:
+Agent:
 
 > **Variant A — geometric:** [url]
 > **Variant B — organic:** [url]
@@ -85,15 +85,15 @@ Claude:
 >
 > Which direction feels right? I can iterate on a favorite, or pick one and move on to social posts.
 
-User picks B and asks for tighter letter spacing. Claude re-runs Variant B's prompt with `Tighter letter spacing on the wordmark.` appended.
+User picks B and asks for tighter letter spacing. The agent re-runs Variant B's prompt with `Tighter letter spacing on the wordmark.` appended.
 
 ## Step 7 — Continue
 
-Once the logo is locked, Claude moves to `guides/social-posts.md` using the approved logo URL as a reference image where applicable.
+Once the logo is locked, the agent moves to `guides/social-posts.md` using the approved logo URL as a reference image where applicable.
 
 ---
 
-## Notes For Future Claude
+## Notes For The Agent
 
 - The brand system prefix never changes mid-session. If the user wants to tweak vibe/style/colors, regenerate the prefix and re-echo summary first.
 - Always stream Pixio results as they complete — don't wait for all generations to finish before showing the user anything.

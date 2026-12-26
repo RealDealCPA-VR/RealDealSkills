@@ -6,24 +6,24 @@ The skill is a plain folder. Sharing is just file transfer.
 
 ```
 # Windows PowerShell
-Compress-Archive -Path "$env:USERPROFILE\.claude\skills\pixio-story" -DestinationPath pixio-story.zip
+Compress-Archive -Path "<your-skills-dir>\pixio-story" -DestinationPath pixio-story.zip
 ```
 
-The recipient extracts into their own `~/.claude/skills/` (or `%USERPROFILE%\.claude\skills\`) and restarts Claude Code.
+The recipient extracts into their own agent's skills directory (for example, `.agents/skills/` or their global skills folder) and reloads/restarts their agent if needed.
 
 ## Option 2: git repo
 
 ```
-cd ~/.claude/skills/pixio-story
+cd <your-skills-dir>/pixio-story
 git init && git add . && git commit -m "initial: pixio-story skill"
 gh repo create pixio-story --public --source=. --push
 ```
 
-Teammates clone into `~/.claude/skills/pixio-story` and pull to get updates.
+Teammates clone into `<your-skills-dir>/pixio-story` and pull to get updates.
 
 ## Option 3: plugin / marketplace
 
-Wrap the skill in a Claude Code plugin so it can be installed via `/plugin install`:
+Wrap the skill in an agent plugin bundle so it can be installed as a package:
 
 ```
 pixio-story-plugin/
@@ -43,7 +43,7 @@ Minimal `plugin.json`:
 }
 ```
 
-Publish to your team's marketplace or to a public marketplace per Claude Code plugin docs.
+Publish to your team's marketplace or to a public registry per your agent runtime's plugin docs.
 
 ## Secrets hygiene
 
@@ -62,7 +62,7 @@ description: ...
 ---
 ```
 
-Teammates re-pull / re-extract. Skills load on Claude Code startup; no separate install step.
+Teammates re-pull / re-extract. Most agent runtimes pick up updated skills automatically or on restart; no separate install step.
 
 ## Forking
 

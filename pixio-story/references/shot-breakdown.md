@@ -27,7 +27,7 @@ The goal: turn a story or premise into a `shots.json` that the pipeline can rend
 }
 ```
 
-## Rules Claude must follow when generating this
+## Rules the agent must follow when generating this
 
 1. **Each shot is one camera setup.** If the camera cuts, it's a new shot.
 2. **Each shot is 3–10 seconds.** Image-to-video models stretch poorly past that; chain instead.

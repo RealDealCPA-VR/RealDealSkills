@@ -1,9 +1,9 @@
 # Real Deal Skills
 
-**Battle-tested Claude skills from The Real Deal.**
+**Battle-tested agent skills from The Real Deal.**
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
-![Built With](https://img.shields.io/badge/built_with-Claude-orange)
+![Model Agnostic](https://img.shields.io/badge/models-agnostic-orange)
 ![Status](https://img.shields.io/badge/status-in_production-brightgreen)
 
 These aren't demos. Every skill in this repo has earned its spot in production by saving time, preventing a mistake, or making the output sharper. If it's here, it's because it works.
@@ -20,27 +20,27 @@ A skill is a folder with a `SKILL.md` file that teaches an agent how to do one s
 
 ## Works With
 
-- Claude.ai projects
-- Claude Code
-- Claude Agent SDK
-- Any agent framework that reads a `SKILL.md`
+- Any AI coding CLI or terminal agent that reads `SKILL.md`
+- IDE and desktop agent environments
+- Agent SDKs and custom agent harnesses
+- Self-hosted and local agent frameworks
 
 ## Install and Use
 
-### Claude Code
+### CLI & Local Agents
+Clone the repository into your agent's skills directory (for example, `.agents/skills/` in a project or your global skills folder):
+
 ```bash
-git clone https://github.com/realdealcpa/skills.git ~/.claude/skills/realdeal
+git clone https://github.com/RealDealCPA-VR/RealDealSkills.git <your-skills-dir>/realdeal
 ```
-Claude Code discovers the skills on next launch.
 
-### Claude.ai Projects
-Upload the skill folder to your project files. The skill triggers on description match.
+Your agent discovers the skills automatically on next load or restart.
 
-### Claude Agent SDK
-Point your skills directory at the cloned repo. The SDK handles discovery, loading, and progressive disclosure.
+### Chat & Project Workspaces
+Attach or copy the skill folder into your workspace or project files. The skill triggers on description match.
 
-### Self-hosted agents
-Drop the folder into your agent's skills path and register by name.
+### Agent SDKs & Self-Hosted Agents
+Point your skills directory at the cloned repo (or copy individual skill folders into your skills path). Your runtime handles discovery, loading, and progressive disclosure.
 
 ## Anatomy of a Skill
 
@@ -74,7 +74,7 @@ description: Use this skill when [specific trigger condition]. Describe when to 
 ## Why Skills Beat Prompt Libraries
 
 - **Composable.** Stack them. One task can trigger multiple skills together.
-- **Portable.** The same folder runs in Claude.ai, Claude Code, the Agent SDK, and self-hosted agents.
+- **Portable.** The same folder runs across CLI agents, IDE assistants, agent SDKs, and self-hosted frameworks.
 - **Version controlled.** Git tracks every refinement so you can see what moved the needle.
 - **Token efficient.** Skills load on demand, not up front. Your context stays available for the actual work.
 - **Legible.** Anyone can read a `SKILL.md` and understand the rule in under a minute.

@@ -21,7 +21,7 @@ Produced only when the user explicitly asks:
 
 ## Workflow
 
-1. **Intake.** Load `references/intake.md` and run it. Use `AskUserQuestion` for the 4 structured questions (vibe, style, colors, logo type). Then ask the free-form questions conversationally.
+1. **Intake.** Load `references/intake.md` and run it. Use your host's structured multiple-choice prompt tool (or present numbered choices) for the 4 structured questions (vibe, style, colors, logo type). Then ask the free-form questions conversationally.
 2. **Build the brand system.** Load `references/brand-system.md` and translate intake answers into a reusable prompt prefix, palette description, and style descriptor. Echo the brand system back to the user as a short summary and get sign-off before generating anything.
 3. **Confirm API readiness.** Ask for a Pixio API key if not already in context. Mention the default Pixio account concurrency is 1 in-flight generation (3 for Maker accounts) — so deliverables will be produced sequentially, not in parallel.
 4. **Generate brand identity first.** Load `references/guides/logo.md`. Generate logo concepts before anything else — the chosen logo and refined palette feed every later asset.
@@ -32,7 +32,7 @@ Produced only when the user explicitly asks:
 
 ## How To Invoke pixio-skill
 
-When it's time to actually generate, invoke the pixio-skill via the Skill tool. Pass it a self-contained generation brief — model intent (text-to-image / image-edit / text-to-video), aspect ratio, the full prompt (brand system prefix + asset-specific prompt), and any reference image URLs from prior generations. The pixio-skill handles model discovery, params, uploads, and polling.
+When it's time to actually generate, load and follow `pixio-skill` (via your runtime's skill mechanism). Pass it a self-contained generation brief — model intent (text-to-image / image-edit / text-to-video), aspect ratio, the full prompt (brand system prefix + asset-specific prompt), and any reference image URLs from prior generations. The pixio-skill handles model discovery, params, uploads, and polling.
 
 Do NOT try to call Pixio endpoints directly from this skill. If you find yourself writing `curl https://beta.pixio.myapps.ai/...`, stop and delegate.
 

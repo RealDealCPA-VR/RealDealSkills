@@ -1,6 +1,6 @@
 ---
 name: ai-spend-auditor
-description: Use this skill whenever the user wants to audit, reconcile, or expose the real economics of their AI usage, comparing what they pay across providers (Claude, OpenAI, Gemini, Grok, Perplexity, Cursor, Copilot, fine-tuning jobs, hosted inference, vector DBs, agent platforms) against the underlying compute cost of serving those workloads. Trigger on any request involving AI spend transparency, "true cost of AI," subsidy vs markup analysis, per-token or per-request cost reconciliation, YTD / monthly / weekly AI spend breakdowns, cost-to-self-host comparisons, or questions like "am I overpaying," "am I being subsidized," "what's the real compute cost of this workload," or "should I move this to local." Trigger even when the user only mentions AI invoices, usage exports, GPU cost estimation, margin on AI pass-through to clients, or unit economics of an AI feature, even if they do not explicitly ask for an "audit."
+description: Use this skill whenever the user wants to audit, reconcile, or expose the real economics of their AI usage, comparing what they pay across providers (hosted LLM APIs, coding assistants, chat subscriptions, fine-tuning jobs, hosted inference, vector DBs, agent platforms) against the underlying compute cost of serving those workloads. Trigger on any request involving AI spend transparency, "true cost of AI," subsidy vs markup analysis, per-token or per-request cost reconciliation, YTD / monthly / weekly AI spend breakdowns, cost-to-self-host comparisons, or questions like "am I overpaying," "am I being subsidized," "what's the real compute cost of this workload," or "should I move this to local." Trigger even when the user only mentions AI invoices, usage exports, GPU cost estimation, margin on AI pass-through to clients, or unit economics of an AI feature, even if they do not explicitly ask for an "audit."
 ---
 
 # AI Spend Auditor
@@ -24,7 +24,7 @@ Trigger phrases and contexts include:
 - "Am I getting subsidized on [provider]"
 - "Should I move this to local / self-host this"
 - "Break down my AI bill"
-- "Compare my Claude / OpenAI / Gemini spend"
+- "Compare my spend across AI providers"
 - "What's the margin on my AI feature"
 - "Client pass-through pricing for AI work"
 - User uploads an invoice, usage CSV, billing export, or dashboard screenshot from any AI provider
@@ -43,7 +43,7 @@ Ask the user for whatever is missing, in priority order:
    - Stated monthly spend by vendor
 2. **Time window**: YTD, trailing 12 months, MTD, WTD, or custom range.
 3. **Workload profile** (rough is fine):
-   - Primary models used (e.g., Claude Opus, GPT-4o, Gemini 2.5 Pro, Llama 3.3 70B)
+   - Primary models or tiers used (e.g., frontier closed models, mid-tier hosted models, open-weight 70B models)
    - Average input / output token ratio
    - Request volume per day or month
    - Context size (short chat vs long-context RAG)
@@ -65,9 +65,9 @@ Convert every line item to a common unit: dollars per million input tokens, doll
 
 For each workload, compute the floor cost to serve it using the cheapest reasonable substitute:
 
-- **Frontier closed models (Claude Opus, GPT-4, Gemini Ultra, etc.)**: no true self-host option, so compare against wholesale API rates (Bedrock, Vertex, Azure) and against nearest open-weight equivalent running on rented H100 / H200 / B200 at current spot rates.
-- **Mid-tier models (Sonnet, GPT-4o-mini, Gemini Flash, etc.)**: compare against open-weight equivalent (Llama 3.3 70B, Qwen 2.5 72B, Mistral Large) on rented GPU or on owned hardware with amortized capex + electricity.
-- **Small / local-capable models (Haiku-class, Llama 3.1 8B, Qwen 2.5 7B)**: compute true cost as (GPU amortization + electricity + ops overhead) / tokens served.
+- **Frontier closed models**: no true self-host option, so compare against wholesale API rates (Bedrock, Vertex, Azure) and against nearest open-weight equivalent running on rented H100 / H200 / B200 at current spot rates.
+- **Mid-tier models**: compare against open-weight equivalent (Llama 3.3 70B, Qwen 2.5 72B, Mistral Large) on rented GPU or on owned hardware with amortized capex + electricity.
+- **Small / local-capable models (fast API tiers, Llama 3.1 8B, Qwen 2.5 7B)**: compute true cost as (GPU amortization + electricity + ops overhead) / tokens served.
 
 When current market rates are needed and a web tool is available, fetch them. Otherwise use conservative recent benchmarks and flag the reference date.
 
@@ -163,7 +163,7 @@ This skill uses only generic capabilities:
 - Arithmetic
 - Optional web search for current market rates
 
-No platform-specific APIs are required. It runs identically on OpenClaw, Hermes, Claude, local agent frameworks, or any runtime that honors SKILL.md conventions. If the host agent has access to a spreadsheet tool, produce the workload table as a spreadsheet on request. If the host supports file attachments, offer the full audit as a PDF or Markdown file at the end. Otherwise return inline.
+No platform-specific APIs are required. It runs identically on any AI coding assistant, local agent framework, or runtime that honors SKILL.md conventions. If the host agent has access to a spreadsheet tool, produce the workload table as a spreadsheet on request. If the host supports file attachments, offer the full audit as a PDF or Markdown file at the end. Otherwise return inline.
 
 ## Success criteria
 

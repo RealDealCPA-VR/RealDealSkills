@@ -158,7 +158,7 @@ JSON input schema:
       "bank_account": "Chase Business Checking"
     }
   ],
-  "output_path": "/mnt/user-data/outputs/qbo_feed_categorized_acme_corp_2025-10.xlsx"
+  "output_path": "./outputs/qbo_feed_categorized_acme_corp_2025-10.xlsx"
 }
 ```
 
@@ -177,7 +177,7 @@ If no mapping was provided, offer to create one from this run's High-confidence 
 
 ### Step 9 — Present and summarize
 
-Use `present_files` for the Excel. In the chat summary include:
+Attach or link the Excel deliverable for the user (using your host's file-presentation tool if available). In the chat summary include:
 - Client and period
 - Total transactions categorized
 - Confidence breakdown (e.g., 47 High / 18 Medium / 9 Low / 2 None)

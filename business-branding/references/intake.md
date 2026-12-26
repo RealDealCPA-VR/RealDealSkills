@@ -4,7 +4,7 @@ Run this before any generation. Capture answers verbatim — they become the inp
 
 ## Step 1 — Business Basics (free-form, one message)
 
-Ask in one message (do not use AskUserQuestion for these — they're open-ended):
+Ask in one message (keep these conversational rather than multiple-choice — they're open-ended):
 
 > Before we design anything, I need a quick snapshot of the business:
 >
@@ -15,9 +15,9 @@ Ask in one message (do not use AskUserQuestion for these — they're open-ended)
 
 Wait for the answer before moving to Step 2. If the user gives a thin answer, ask one clarifying follow-up, then move on — don't interrogate.
 
-## Step 2 — Structured Brand Choices (use AskUserQuestion)
+## Step 2 — Structured Brand Choices (multiple-choice prompt)
 
-Send all four questions in a single `AskUserQuestion` call.
+Send all four questions together using your host's structured multiple-choice prompt tool (or as a single numbered multiple-choice message if unavailable).
 
 ### Question 1 — Vibe
 

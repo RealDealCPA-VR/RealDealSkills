@@ -1,6 +1,6 @@
 # pixio-song
 
-A Claude Code skill for generating music and full songs programmatically via the Pixio API.
+An agent skill for generating music and full songs programmatically via the Pixio API.
 
 It is a song-focused specialization of `pixio-skill`: same base URL, auth, `generate`, and poll endpoints, with a **verified** music model catalog, lyrics-formatting conventions, and audio-specific gotchas baked in.
 

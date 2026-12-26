@@ -85,7 +85,7 @@ The agent loads `business-branding`, walks the intake, gets your sign-off on the
 
 ## 🗺️ Workflow At A Glance
 
-1. **Intake** — free-form basics, then one `AskUserQuestion` call for the 4 structured picks.
+1. **Intake** — free-form basics, then one structured multiple-choice prompt for the 4 structured picks.
 2. **Brand system** — assemble the prompt prefix, echo a summary, get sign-off.
 3. **Logo first** — 3 concepts, pick or iterate.
 4. **Social posts** — 6 generations (3 themes × feed + story), streamed live.

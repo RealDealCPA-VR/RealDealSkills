@@ -20,4 +20,4 @@ Load only the document needed for the current step.
 
 ## When To Step Outside This Skill
 
-For raw Pixio API mechanics (model discovery, params, uploads, polling, error codes), invoke `pixio-skill` via the Skill tool. Do not duplicate that documentation here.
+For raw Pixio API mechanics (model discovery, params, uploads, polling, error codes), delegate to `pixio-skill`. Do not duplicate that documentation here.
